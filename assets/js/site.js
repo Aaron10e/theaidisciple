@@ -258,7 +258,9 @@
       'church-video':
         'Tell me the passage or the message you have coming up, and roughly when you need it.',
       church:
-        'Tell me a little about your church and what you are hoping AI could take off someone\u2019s plate.'
+        'Tell me a little about your church and what you are hoping AI could take off someone\u2019s plate.',
+      'free-clone':
+        'I give away 10 free AI clones a month \u2014 first come, first served. Tell me which platforms you post on and what kind of content you make.'
     };
     if (!notes[key]) return;
     var note = document.createElement('p');
