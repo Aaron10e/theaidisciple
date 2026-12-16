@@ -1,6 +1,7 @@
 # robots.txt for theaidisciple.com
 User-agent: *
 Allow: /
+Disallow: /website_d4f97b69/
 
 # AI answer engines and research crawlers are explicitly welcome.
 User-agent: GPTBot
