@@ -306,16 +306,22 @@ _ABS = re.compile(r'((?:href|src)=")/(?!/)([^"]*)"')
 def _relativize(doc):
     """Root-absolute asset/page links -> document-relative, so the site works
     both at a domain root and inside a subdirectory preview."""
-    return _ABS.sub(lambda m: f'{m.group(1)}{m.group(2) or "index.html"}"', doc)
+    return _ABS.sub(lambda m: f'{m.group(1)}{m.group(2) or "./"}"', doc)
 
 
 def build_page(slug, title, description, body, schema_extra, active=None,
                og_title=None, og_image=None, og_type="website", extra_head=""):
+    noindex = "noindex" in extra_head
     canonical = f"{SITE}/" if slug == "index.html" else f"{SITE}/{slug}"
     graph = [ORG, PERSON, WEBSITE] + schema_extra
     schema = json.dumps({"@context": "https://schema.org", "@graph": graph},
                         ensure_ascii=False, separators=(",", ":"))
-    out = _relativize(HEAD.format(
+    head = HEAD
+    if noindex:
+        # Strip default canonical and robots meta — noindex page supplies its own
+        head = re.sub(r'<link rel="canonical"[^>]*>\n?', '', head)
+        head = re.sub(r'<meta name="robots" content="index, follow[^"]*">\n?', '', head)
+    out = _relativize(head.format(
         title=html.escape(title), description=html.escape(description),
         canonical=canonical, og_title=html.escape(og_title or title),
         og_image=og_image or f"{SITE}/assets/img/og-home.png",
